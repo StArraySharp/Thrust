@@ -279,6 +279,7 @@ public sealed unsafe class InstancedRenderer : IDisposable
 
         // length 必须是 UTF-8 字节数，否则含非 ASCII 注释时会被截断
         // The length must be the UTF-8 byte count; otherwise non-ASCII comments truncate the source
+        source = ShaderSourceCompatibility.Prepare(source, type == ShaderType.FragmentShader);
         string[] sources = [source];
         int[] lengths = [System.Text.Encoding.UTF8.GetByteCount(source)];
         GL.ShaderSource(shader, 1, sources, lengths);

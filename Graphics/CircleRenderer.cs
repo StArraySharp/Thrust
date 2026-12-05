@@ -161,6 +161,7 @@ public sealed unsafe class CircleRenderer : IDisposable
     private static int CompileShader(ShaderType type, string source)
     {
         int shader = GL.CreateShader(type);
+        source = ShaderSourceCompatibility.Prepare(source, type == ShaderType.FragmentShader);
         string[] sources = [source];
         int[] lengths = [System.Text.Encoding.UTF8.GetByteCount(source)];
         GL.ShaderSource(shader, 1, sources, lengths);
